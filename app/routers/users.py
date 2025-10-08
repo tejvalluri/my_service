@@ -28,3 +28,13 @@ def update_user(user_id: int, user: dict):
         user.update(user)
         return user
     return {"error": "User not found"}
+
+@router.delete("/{user_id}")
+def delete_user(user_id: int):
+    fake_users = [user for user in fake_users if user["id"] != user_id]
+    return {"message": "User deleted"}
+
+@router.delete("/")
+def delete_all_users():
+    fake_users.clear()
+    return {"message": "All users deleted"}
