@@ -7,6 +7,16 @@ fake_users = [
     {"id": 2, "name": "Bob"}
 ]
 
+fake_memberships = [
+    {"id": 1, "user_id": 1, "name": "Membership 1"},
+    {"id": 2, "user_id": 2, "name": "Membership 2"}
+]
+
+fake_items = [
+    {"id": 1, "user_id": 1, "name": "Item 1"},
+    {"id": 2, "user_id": 2, "name": "Item 2"}
+]
+
 @router.get("/")
 def get_users():
     return fake_users
@@ -38,3 +48,20 @@ def delete_user(user_id: int):
 def delete_all_users():
     fake_users.clear()
     return {"message": "All users deleted"}
+
+@router.get("/{user_id}/memberships")
+def get_user_memberships(user_id: int):
+    return {"memberships": [membership for membership in fake_memberships if membership["user_id"] == user_id]}
+
+@router.post("/{user_id}/memberships")
+def create_user_membership(user_id: int, membership: dict):
+    fake_memberships.append(membership)
+    return membership
+
+@router.put("/{user_id}/memberships/{membership_id}")
+def update_user_membership(user_id: int, membership_id: int, membership: dict):
+    membership = next((m for m in fake_memberships if m["id"] == membership_id), None)
+    if membership:
+        membership.update(membership)
+        return membership
+    return {"error": "Membership not found"}
