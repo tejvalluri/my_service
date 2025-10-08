@@ -65,3 +65,13 @@ def update_user_membership(user_id: int, membership_id: int, membership: dict):
         membership.update(membership)
         return membership
     return {"error": "Membership not found"}
+
+@router.delete("/{user_id}/memberships/{membership_id}")
+def delete_user_membership(user_id: int, membership_id: int):
+    fake_memberships = [membership for membership in fake_memberships if membership["id"] != membership_id]
+    return {"message": "Membership deleted"}
+
+@router.delete("/{user_id}/memberships")
+def delete_all_user_memberships(user_id: int):
+    fake_memberships = [membership for membership in fake_memberships if membership["user_id"] != user_id]
+    return {"message": "All memberships deleted"}
