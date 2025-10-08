@@ -43,3 +43,13 @@ def delete_item(item_id: int):
 def delete_all_items():
     fake_items.clear()
     return {"message": "All items deleted"}
+
+@router.post("/multiple")
+def create_multiple_items(items: list[dict]):
+    fake_items.extend(items)
+    return items
+    
+@router.delete("/multiple")
+def delete_multiple_items(item_ids: list[int]):
+    fake_items = [item for item in fake_items if item["id"] not in item_ids]
+    return {"message": "Items deleted"}
